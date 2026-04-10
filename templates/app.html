@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планирование графика</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <h1>Планирование графика</h1>
+                <p id="userMeta" class="muted"></p>
+            </div>
+            <div class="top-actions">
+                <button class="secondary notification-toggle" id="notificationToggle" type="button">
+                    Уведомления <span id="notificationCount" class="count-badge">0</span>
+                </button>
+                <span>Темная тема</span>
+                <label class="switch">
+                    <input id="themeToggle" type="checkbox">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+                <button class="secondary" id="logoutBtn">Выйти</button>
+            </div>
+        </header>
+
+        <div class="layout layout-wide">
+            <section class="panel workspace">
+                <div id="notifications" class="notifications"></div>
+                <div id="notificationPanel" class="notification-panel hidden">
+                    <div class="notification-head">
+                        <h2>Уведомления</h2>
+                        <button class="secondary" id="clearNotifications" type="button">Очистить</button>
+                    </div>
+                    <div id="notificationList" class="notification-list"></div>
+                </div>
+
+                <div class="calendar-toolbar">
+                    <div>
+                        <h2>График</h2>
+                        <p class="muted">Добавляйте смены прямо из нужного дня календаря.</p>
+                    </div>
+                    <form class="filters">
+                    <label>
+                        Период
+                        <select id="periodSelect">
+                            <option value="week">Текущая неделя</option>
+                            <option value="two_weeks" selected>Две недели</option>
+                            <option value="month">Текущий месяц</option>
+                        </select>
+                    </label>
+                    <label>
+                        Вид календаря
+                        <select id="viewSelect">
+                            <option value="days">Дни</option>
+                            <option value="weeks">Недели</option>
+                            <option value="month">Месяц</option>
+                        </select>
+                    </label>
+                    <label>
+                        Статус
+                        <select id="statusFilter">
+                            <option value="">Все статусы</option>
+                            <option value="booked">Забронировано</option>
+                            <option value="approved">Утверждено</option>
+                            <option value="in_progress">Смена идет</option>
+                            <option value="completed">Завершено</option>
+                        </select>
+                    </label>
+                    <button type="button" class="secondary" id="exportBtn">Скачать CSV</button>
+                </form>
+                </div>
+
+                <div class="tabs" id="tabs">
+                    <button class="tab active" data-tab="calendar" type="button">Календарь</button>
+                    <button class="tab" data-tab="hours" type="button">Часы</button>
+                    <button class="tab manager-tab" data-tab="employees" type="button">Сотрудники</button>
+                    <button class="tab manager-tab" data-tab="report" type="button">План/факт</button>
+                </div>
+
+                <section id="calendarTab">
+                    <div class="stats" id="stats"></div>
+                    <div id="calendar" class="calendar"></div>
+                </section>
+
+                <section id="hoursTab" class="hidden">
+                    <h2>Свод по часам</h2>
+                    <div class="table-wrap" id="hoursTable"></div>
+                </section>
+
+                <section id="employeesTab" class="hidden">
+                    <h2>Нагрузка сотрудников</h2>
+                    <div class="table-wrap" id="employeesTable"></div>
+                </section>
+
+                <section id="reportTab" class="hidden">
+                    <h2>План и факт</h2>
+                    <div class="table-wrap" id="reportTable"></div>
+                </section>
+            </section>
+        </div>
+
+        <div id="shiftModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shiftModalTitle">
+            <div class="modal-panel">
+                <div class="modal-head">
+                    <div>
+                        <h2 id="shiftModalTitle">Новая смена</h2>
+                        <p id="modalDateText" class="muted"></p>
+                    </div>
+                    <button type="button" class="secondary modal-close" id="closeShiftModal">Закрыть</button>
+                </div>
+                <form id="scheduleForm" class="stack">
+                    <label>
+                        Организация
+                        <select id="organizationSelect"></select>
+                    </label>
+                    <label>
+                        Место работы
+                        <select id="teamSelect"></select>
+                    </label>
+                    <label>
+                        Сотрудник
+                        <select id="employeeSelect"></select>
+                    </label>
+                    <input id="dateInput" type="hidden" required>
+                    <div class="form-grid">
+                        <label>
+                            Начало
+                            <select id="startInput"></select>
+                        </label>
+                        <label>
+                            Конец
+                            <select id="endInput"></select>
+                        </label>
+                    </div>
+                    <div id="formMessage" class="message" role="status"></div>
+                    <button type="submit">Сохранить смену</button>
+                </form>
+            </div>
+        </div>
+        <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+    </main>
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

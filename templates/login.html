@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | График смен</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-hero">
+                <div class="logo-mark">ГС</div>
+                <h1>График смен</h1>
+                <p>План на две недели, контроль нагрузки и выгрузка для отчета.</p>
+                <div class="calendar-art" aria-hidden="true">
+                    <div class="calendar-art__bar"></div>
+                    <div class="calendar-art__grid">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="theme-row">
+                    <span>Тема</span>
+                    <label class="switch">
+                        <input id="themeToggle" type="checkbox">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                    </label>
+                </div>
+
+                <h2>Вход</h2>
+                <label>
+                    Роль
+                    <select id="roleSelect" name="role">
+                        <option value="employee">Сотрудник</option>
+                        <option value="manager">Руководитель</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </label>
+                <label id="organizationLabel">
+                    Фирма
+                    <select id="organizationSelect" name="organization_id"></select>
+                </label>
+                <label id="teamLabel">
+                    Место работы
+                    <select id="teamSelect" name="team_id"></select>
+                </label>
+                <label id="employeeLabel">
+                    Сотрудник
+                    <select id="employeeSelect" name="employee_id"></select>
+                </label>
+                <label>
+                    Код доступа
+                    <input id="codeInput" name="code" type="password" placeholder="1234" autocomplete="current-password">
+                </label>
+                <p class="hint">Демо-код 1234</p>
+                <button type="submit">Войти</button>
+                <div id="loginMessage" class="message" role="status"></div>
+            </form>
+        </section>
+    </main>
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/login.js"></script>
+</body>
+</html>
